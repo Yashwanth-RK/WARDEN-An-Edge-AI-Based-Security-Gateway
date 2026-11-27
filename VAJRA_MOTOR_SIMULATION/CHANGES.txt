@@ -1,0 +1,14 @@
+VAJRA fixes
+===========
+server.js
+ - Cutoff switch now returns an error (shown in the dashboard log) when RECEIVER_PORT is not set/open; before, it silently did nothing.
+ - Serial ports: open failures are reported (e.g. Serial Monitor holding the COM port) and retried every 3 s.
+ - Server remembers cutoff/alert state and sends it to any dashboard that connects (refresh, reconnect, opened late).
+ - A [HALT]/[RESUME] seen on the SENDER or UNO port also drives the dashboard (siren + red), so a hardware cutoff shows even if the receiver stream is missing. Duplicate reports are merged.
+ - RPM fallback is now 187.5 (800 us step delay, 200 steps/rev) instead of 30; this also feeds the predictive-maintenance models.
+public/index.html
+ - Restores alarm/cutoff on connect, warns about unconfigured ports, reports failed switch/attack commands, DHT pin label 23 -> 26.
+RECEIVER.ino
+ - Resume button works on every press (it used to work only once until reboot).
+SENDER.ino
+ - Banner text GPIO23 -> GPIO26 (matches the code).
