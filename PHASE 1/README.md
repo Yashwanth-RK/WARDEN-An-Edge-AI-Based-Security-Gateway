@@ -35,6 +35,6 @@ The v1 dashboard instructions describe attack simulation and the receiver patch 
 
 ## Later development
 
-Phase 2 builds on this foundation in [`PHASE 2/`](../VAJRA_MOTOR_SIMULATION/README.md), adding the motor/sensor demonstration, updated dashboard, predictive-maintenance model artefacts and related firmware changes.
+Phase 2 builds on this foundation in [`PHASE 2/`](../PHASE%202/README.md), adding the motor/sensor demonstration, updated dashboard, predictive-maintenance model artefacts and related firmware changes.
 
 The hardware wiring documentation for the current bench setup is maintained in [`docs/hardware/`](../docs/hardware/README.md).
