@@ -55,12 +55,12 @@ Firmware: `VAJRA_MOTOR_SIMULATION/TEST1/arduino_motor.ino`
 |---|---:|---|
 | Receiver command RX | D10 | SoftwareSerial RX; from receiver ESP32 GPIO18 TX |
 | SoftwareSerial TX | D11 | Configured but not used by the current firmware |
-| Step | D3 | To A4988 STEP |
-| Direction | D4 | To A4988 DIR |
-| Enable | D5 | To A4988 ENABLE |
+| Step | D3 | To HW-134A STEP |
+| Direction | D4 | To HW-134A DIR |
+| Enable | D5 | To HW-134A ENABLE |
 | USB | USB | Laptop 2; board power, programming and debug |
 
-The current sketch assumes an external stepper driver. The selected hardware for this prototype is an A4988 carrier and NEMA17 stepper motor. Driver wiring is documented separately in [power_distribution.md](power_distribution.md).
+The current sketch assumes an external stepper driver. The supplied hardware reference identifies the driver terminal board as HW-134A. Its motor terminal mapping and control connections are documented in [power_distribution.md](power_distribution.md). The exact motor model/rating should be recorded from its label or datasheet; do not assume a NEMA17 rating from the firmware.
 
 ## 5. UART signal wiring summary
 
