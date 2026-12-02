@@ -13,7 +13,7 @@ The repository is organised chronologically into two development phases. **Phase
 
 The initial implementation contains the DHT sender and receiver sketches, intermediary/intruder firmware and WARDEN v1 Node.js dashboard.
 
-- [Phase 1 README](PHASE%202/README.md) *(the directory is still named `PHASE 2` for historical reasons; its contents are Phase 1)*.
+- [Phase 1 README](PHASE%201/README.md) *(the directory is still named `PHASE 2` for historical reasons; its contents are Phase 1)*.
 - Main components: DHT sender/receiver, intruder sketch, v1 dashboard and receiver patch notes.
 
 ### Phase 2 — VAJRA motor simulation and WARDEN dashboard v2
@@ -48,7 +48,7 @@ flowchart LR
 
 ```text
 .
-├── PHASE 2/                         # Historical folder name; actually Phase 1
+├── PHASE 1/                         # Historical folder name; actually Phase 1
 │   ├── README.md
 │   ├── DHT_SENDER_PHASE_2_90_PER_WORKDONE/
 │   ├── DHT_RECEIVER_PHASE_2_90_PER_WORKDONE/
@@ -82,7 +82,7 @@ See [hardware documentation](docs/hardware/README.md) for pin assignments, power
 
 There are two dashboard versions:
 
-- **Phase 1 / WARDEN v1:** [`PHASE 2/warden v1/`](PHASE%202/warden%20v1/)
+- **Phase 1 / WARDEN v1:** [`PHASE 1/warden v1/`](PHASE%201/warden%20v1/)
 - **Phase 2 / WARDEN v2:** [`VAJRA_MOTOR_SIMULATION/warden_v2/`](VAJRA_MOTOR_SIMULATION/warden_v2/)
 
 From the selected dashboard directory:
@@ -102,7 +102,7 @@ The predictive-maintenance random-forest models in Phase 2 are separate from the
 
 ## Hardware and project documentation
 
-- [Phase 1 README](PHASE%202/README.md)
+- [Phase 1 README](PHASE%201/README.md)
 - [Phase 2 README](VAJRA_MOTOR_SIMULATION/README.md)
 - [Hardware documentation index](docs/hardware/README.md)
 - [Pin configuration](docs/hardware/pin_configuration.md)
