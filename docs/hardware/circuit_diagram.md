@@ -38,7 +38,7 @@ UART links use 9600 baud, 8N1. Connect signal grounds to the common reference. D
 
 Sender sensors:
 - DHT11 DATA → sender GPIO26.
-- Vibration signal → sender GPIO32 as an analogue input in the current firmware. Check the actual sensor module output type and voltage before wiring; the firmware's analogue read is not compatible with a digital-only output without a code change.
+- SW-420 AO (analogue output) → sender GPIO32. The user confirms the module has AO and DO and that AO is used. DO is not used by the current firmware. Ensure the AO voltage at GPIO32 never exceeds 3.3 V.
 
 ## 3. Arduino UNO to A4988
 
