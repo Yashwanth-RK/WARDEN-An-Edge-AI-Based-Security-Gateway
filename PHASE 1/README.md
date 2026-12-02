@@ -1,7 +1,5 @@
 # WARDEN — Phase 1 (initial DHT prototype)
 
-> **Folder note:** This material currently lives in the repository directory named `PHASE 2`. That directory name is historical/misleading: the work in it is **Phase 1**. The later `VAJRA_MOTOR_SIMULATION/` work is **Phase 2**.
-
 ## Scope and implementation
 
 Phase 1 is the initial DHT-based WARDEN prototype. The directory contains:
@@ -37,6 +35,6 @@ The v1 dashboard instructions describe attack simulation and the receiver patch 
 
 ## Later development
 
-Phase 2 builds on this foundation in [`VAJRA_MOTOR_SIMULATION/`](../VAJRA_MOTOR_SIMULATION/README.md), adding the motor/sensor demonstration, updated dashboard, predictive-maintenance model artefacts and related firmware changes.
+Phase 2 builds on this foundation in [`PHASE 2/`](../VAJRA_MOTOR_SIMULATION/README.md), adding the motor/sensor demonstration, updated dashboard, predictive-maintenance model artefacts and related firmware changes.
 
 The hardware wiring documentation for the current bench setup is maintained in [`docs/hardware/`](../docs/hardware/README.md).
