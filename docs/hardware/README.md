@@ -11,4 +11,14 @@ Use these documents together when wiring or reproducing the current prototype:
 
 ## Validation status
 
-These are source-grounded wiring documents based on the TEST1 firmware and hardware details confirmed by the project owner. They are not yet a fully verified CAD/KiCad electrical schematic. Before treating the design as build-ready, confirm the exact sensor module supply requirements, stepper motor coil pairs and rated phase current, 12 V adapter current rating, and A4988 carrier revision/current-limit procedure.
+These are source-grounded wiring documents based on the TEST1 firmware and hardware details confirmed by the project owner. They are not yet a fully verified CAD/KiCad electrical schematic.
+
+### Confirmed ratings and arrangement
+
+- Separate motor supply: 12 V DC adapter, stated 2 A rating.
+- Motor driver: A4988 module, stated 2 A rating.
+- Laptop 1 USB powers sender and receiver ESP32 boards.
+- Laptop 2 USB powers intruder ESP32 and Arduino UNO.
+- The setup uses a common ground reference.
+
+The stated 2 A ratings do not establish a safe continuous motor-current setting. Before operating the motor stage, confirm the exact stepper motor model and rated phase current, A4988 carrier revision and current-limit procedure, and cooling requirements. Also verify sensor-module supply/logic levels and motor coil pairs against the actual hardware.
