@@ -1,6 +1,6 @@
 # WARDEN bench circuit and wiring topology
 
-This document combines the firmware-derived UART/control connections with the confirmed two-laptop power arrangement and the HW-134A terminal map supplied for the motor stage.
+This document combines the firmware-derived UART/control connections with the confirmed two-laptop power arrangement and the A4988 terminal map supplied for the motor stage.
 
 ## 1. System-level communication and control
 
@@ -19,7 +19,7 @@ flowchart LR
   S -->|GPIO27 TX to GPIO27 RX| R
   R -->|GPIO18 TX to GPIO18 RX| S
   R -->|GPIO18 TX to UNO D10 RX| U
-  U -->|D3 STEP, D4 DIR, D5 ENABLE| H[HW-134A driver]
+  U -->|D3 STEP, D4 DIR, D5 ENABLE| H[A4988 driver]
   H --> M[Stepper motor]
   A[12 V DC adapter] -->|VMOT and motor GND| H
 ```
@@ -40,9 +40,9 @@ Sender sensors:
 - DHT11 DATA → sender GPIO26.
 - Vibration signal → sender GPIO32 as an analogue input in the current firmware. Check the actual sensor module output type and voltage before wiring; the firmware's analogue read is not compatible with a digital-only output without a code change.
 
-## 3. Arduino UNO to HW-134A
+## 3. Arduino UNO to A4988
 
-| Arduino UNO | HW-134A |
+| Arduino UNO | A4988 |
 |---|---|
 | 5 V | VDD |
 | GND | GND (logic) |
@@ -50,14 +50,14 @@ Sender sensors:
 | D4 | DIR |
 | D5 | ENABLE |
 
-Driver configuration according to the supplied terminal reference:
+Driver configuration according to the supplied A4988 pinout reference:
 - RESET tied to SLEEP.
 - SLEEP tied to RESET.
 - MS1, MS2 and MS3 connected to GND (full-step configuration).
 
-## 4. HW-134A motor and supply terminals
+## 4. A4988 motor and supply terminals
 
-| HW-134A | Connection |
+| A4988 | Connection |
 |---|---|
 | VMOT | 12 V adapter positive |
 | GND (motor supply) | 12 V adapter negative / common ground |
@@ -72,16 +72,16 @@ Verify motor wire colours and terminal labels against the actual hardware before
 
 - Laptop 1 USB → sender ESP32 and receiver ESP32.
 - Laptop 2 USB → intruder ESP32 and Arduino UNO.
-- 12 V DC adapter → HW-134A VMOT motor supply.
+- 12 V DC adapter → A4988 VMOT motor supply.
 - Common ground reference is shared, as confirmed by the user.
 - Do not connect the laptops' USB +5 V rails together and do not back-feed the 12 V rail into any USB-powered board.
 
 ## 6. Safety and verification
 
 1. Confirm the adapter polarity and voltage with a multimeter.
-2. Confirm the motor's rated phase current and the HW-134A current-limit procedure from the actual board documentation before setting/operating it.
+2. Confirm the motor's rated phase current and the A4988 current-limit procedure from the actual board documentation before setting/operating it.
 3. Do not plug or unplug motor leads while the driver is powered.
-4. Verify ENABLE polarity and RESET/SLEEP behaviour for the exact HW-134A revision.
+4. Verify ENABLE polarity and RESET/SLEEP behaviour for the exact A4988 revision.
 5. The firmware HALT stops step pulses and changes ENABLE; it does not remove 12 V from the motor driver.
 6. The photographs and supplied pinout do not establish the exact motor model, adapter current rating, or board revision. These remain to be recorded.
 
