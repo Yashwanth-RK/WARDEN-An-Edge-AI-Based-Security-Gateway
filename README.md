@@ -13,7 +13,7 @@ The repository is organised chronologically into two development phases. **Phase
 
 The initial implementation contains the DHT sender and receiver sketches, intermediary/intruder firmware and WARDEN v1 Node.js dashboard.
 
-- [Phase 1 README](PHASE%201/README.md) *(the directory is still named `PHASE 2` for historical reasons; its contents are Phase 1)*.
+- [Phase 1 README](PHASE%201/README.md).
 - Main components: DHT sender/receiver, intruder sketch, v1 dashboard and receiver patch notes.
 
 ### Phase 2 — VAJRA motor simulation and WARDEN dashboard v2
