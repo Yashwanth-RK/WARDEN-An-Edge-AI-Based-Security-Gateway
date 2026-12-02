@@ -9,7 +9,7 @@ Firmware: `VAJRA_MOTOR_SIMULATION/TEST1/SENDER/SENDER.ino`
 | Function | ESP32 pin | Connection / notes |
 |---|---:|---|
 | DHT11 data | GPIO26 | DHT11 DATA |
-| Vibration input | GPIO32 | Firmware uses `analogRead()` and labels this input "Vibration AO" |
+| Vibration input | GPIO32 | SW-420 module AO (analogue output); firmware reads it with `analogRead()` |
 | Data UART2 RX | GPIO16 | Configured, not used for the sender-to-intruder transmit path |
 | Data UART2 TX | GPIO17 | To intruder ESP32 GPIO16 RX |
 | Control UART1 RX | GPIO18 | Receives HALT/RESUME from receiver GPIO18 TX |
@@ -77,14 +77,11 @@ The control path is:
 
 All UART links use 9600 8N1. Connect signal grounds to the common ground reference. Do not tie two TX outputs together.
 
-## 6. Sensor compatibility note — SW-420
+## 6. Sensor wiring note — SW-420
 
-The sender firmware currently calls `analogRead(GPIO32)` and prints "Vibration AO". Many common SW-420 comparator modules expose a digital output (DO), rather than a true analogue output (AO). Check the exact module's pin labels before wiring:
+The user confirms that the SW-420 module exposes both AO and DO and that the prototype uses the AO pin. Connect the module AO (analogue output) to sender ESP32 GPIO32; this matches the firmware `analogRead(GPIO32)` implementation. The DO pin is not used by the current sender firmware.
 
-- If the module genuinely provides AO, connect AO to GPIO32 and verify its output voltage never exceeds the ESP32's permitted input voltage.
-- If it provides DO only, do not connect DO and assume it is an analogue vibration level. Change the firmware to use `digitalRead()` and document the threshold/pulse interpretation, or use a sensor module with an analogue output.
-
-Do not apply 5 V to an ESP32 GPIO. Confirm the module's supply and output-level requirements from its board documentation.
+Verify the module output voltage under its actual supply conditions: the AO signal reaching ESP32 GPIO32 must remain within the ESP32 ADC input range (never exceed 3.3 V). Do not apply 5 V to an ESP32 GPIO. Record the module supply voltage and check its board documentation.
 
 ## 7. Electrical safety
 
