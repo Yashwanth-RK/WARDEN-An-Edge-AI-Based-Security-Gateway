@@ -20,7 +20,7 @@ The initial implementation contains the DHT sender and receiver sketches, interm
 
 The later implementation extends the prototype with the three-ESP32 inline communication test, Arduino UNO motor control, A4988 stepper-driver demonstration, revised dashboard and predictive-maintenance model artefacts.
 
-- [Phase 2 README](VAJRA_MOTOR_SIMULATION/README.md).
+- [Phase 2 README](PHASE%202/README.md).
 - Main components: `TEST1/` firmware, `warden_v2/` dashboard, model files and `CHANGES.txt`.
 
 ## Current Phase 2 system overview
@@ -54,7 +54,7 @@ flowchart LR
 │   ├── DHT_RECEIVER_PHASE_2_90_PER_WORKDONE/
 │   ├── intruder_code_p2.ino
 │   └── warden v1/
-├── VAJRA_MOTOR_SIMULATION/          # Phase 2
+├── PHASE 2/          # Phase 2
 │   ├── README.md
 │   ├── TEST1/
 │   ├── CHANGES.txt
@@ -83,7 +83,7 @@ See [hardware documentation](docs/hardware/README.md) for pin assignments, power
 There are two dashboard versions:
 
 - **Phase 1 / WARDEN v1:** [`PHASE 1/warden v1/`](PHASE%201/warden%20v1/)
-- **Phase 2 / WARDEN v2:** [`VAJRA_MOTOR_SIMULATION/warden_v2/`](VAJRA_MOTOR_SIMULATION/warden_v2/)
+- **Phase 2 / WARDEN v2:** [`PHASE 2/warden_v2/`](PHASE 2/warden_v2/)
 
 From the selected dashboard directory:
 
@@ -103,7 +103,7 @@ The predictive-maintenance random-forest models in Phase 2 are separate from the
 ## Hardware and project documentation
 
 - [Phase 1 README](PHASE%201/README.md)
-- [Phase 2 README](VAJRA_MOTOR_SIMULATION/README.md)
+- [Phase 2 README](PHASE%202/README.md)
 - [Hardware documentation index](docs/hardware/README.md)
 - [Pin configuration](docs/hardware/pin_configuration.md)
 - [Power distribution](docs/hardware/power_distribution.md)
