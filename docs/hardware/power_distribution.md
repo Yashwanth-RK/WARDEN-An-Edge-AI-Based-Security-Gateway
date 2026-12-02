@@ -10,9 +10,11 @@ This document records the confirmed bench power arrangement and A4988 wiring for
 | Receiver ESP32 #2 | Laptop 1 USB | Board power, programming and serial debug |
 | Intruder ESP32 #3 | Laptop 2 USB | Board power, programming, serial debug and attack-mode input |
 | Arduino UNO | Laptop 2 USB | Board power, programming and serial debug |
-| A4988 motor supply (VMOT) | Separate 12 V DC adapter | Motor power |
+| A4988 motor supply (VMOT) | Separate 12 V DC adapter, rated 2 A | Motor power |
 | A4988 logic supply (VDD) | Arduino UNO 5 V | Driver logic supply |
 | Motor | A4988 motor outputs | Driven by the motor driver |
+
+The user confirms that the separate 12 V DC adapter is rated **2 A** and the A4988 driver module is also marked/rated **2 A**. These are recorded as the stated component ratings, not as a verified safe continuous motor-current operating point. The motor's rated phase current and the exact A4988 carrier's current-limit characteristics still need to be checked before setting the current limit.
 
 The 12 V adapter is connected to the motor-driver supply only. It must not be connected directly to an ESP32, ESP32 GPIO, or the UNO 5 V rail. The user confirms that the prototype uses a common ground.
 
@@ -59,7 +61,7 @@ With MS1, MS2 and MS3 held LOW, the reference configures full-step mode. RESET a
 
 - Laptop 1 USB powers the sender and receiver ESP32 boards.
 - Laptop 2 USB powers the intruder ESP32 and Arduino UNO.
-- The separate 12 V adapter powers the A4988 motor supply.
+- The separate 12 V, 2 A adapter powers the A4988 motor supply.
 - Signal grounds and motor-driver ground share a common reference, as confirmed by the user.
 - Do not connect the +5 V USB rails of the two laptops together, and do not back-feed 12 V into either laptop or a development-board USB/5 V rail.
 
@@ -70,7 +72,8 @@ With MS1, MS2 and MS3 held LOW, the reference configures full-step mode. RESET a
 - Disconnect the 12 V adapter and USB power before changing motor or driver wiring.
 - Never connect or disconnect motor leads while the driver is powered.
 - Use appropriately rated wiring and connectors for the motor current.
-- Do not assume the motor's rated current or the adapter's current capacity. Record both from their labels/datasheets before setting up or operating the driver.
+- The 2 A adapter rating and the A4988's stated 2 A rating do not establish the correct motor current-limit setting. The driver's practical current capability depends on the carrier design, cooling, and current-limit configuration; do not assume 2 A continuous operation.
+- Identify the motor's rated phase current and the exact A4988 carrier's sense-resistor/current-limit procedure before adjusting the current limit. Do not set it by guessing.
 - If the A4988 board requires a motor-supply bulk capacitor, fit the value and voltage rating specified by its manufacturer close to VMOT/GND. The supplied pinout image does not state a capacitor value.
 - The ESP32 GPIOs are 3.3 V logic; do not apply 5 V or 12 V to them.
 
@@ -80,10 +83,9 @@ The UNO firmware drives STEP on D3, DIR on D4 and ENABLE on D5. It drives ENABLE
 
 ## 6. Remaining hardware details to record
 
-The supplied reference does not establish:
+The following are still unverified:
 - Exact motor model, rated phase current, or coil resistance.
-- 12 V adapter current rating.
-- A4988 board revision or its current-limit adjustment procedure.
+- Exact A4988 carrier revision and its current-limit adjustment procedure.
 - Whether the motor driver includes required thermal protection/cooling provisions.
 
 Record these from the actual component labels or datasheets. Do not set a current limit by guessing.
