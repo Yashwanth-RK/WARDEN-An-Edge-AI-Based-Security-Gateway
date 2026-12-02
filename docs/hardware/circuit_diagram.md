@@ -21,7 +21,7 @@ flowchart LR
   R -->|GPIO18 TX to UNO D10 RX| U
   U -->|D3 STEP, D4 DIR, D5 ENABLE| H[A4988 driver]
   H --> M[Stepper motor]
-  A[12 V DC adapter] -->|VMOT and motor GND| H
+  A[12 V DC adapter, stated 2 A] -->|VMOT and motor GND| H
 ```
 
 ## 2. ESP32 sensor and UART connections
@@ -72,7 +72,8 @@ Verify motor wire colours and terminal labels against the actual hardware before
 
 - Laptop 1 USB → sender ESP32 and receiver ESP32.
 - Laptop 2 USB → intruder ESP32 and Arduino UNO.
-- 12 V DC adapter → A4988 VMOT motor supply.
+- Separate 12 V DC adapter (stated 2 A) → A4988 VMOT motor supply.
+- The A4988 module is also stated to be rated 2 A; this does not establish a safe continuous operating current.
 - Common ground reference is shared, as confirmed by the user.
 - Do not connect the laptops' USB +5 V rails together and do not back-feed the 12 V rail into any USB-powered board.
 
@@ -83,6 +84,6 @@ Verify motor wire colours and terminal labels against the actual hardware before
 3. Do not plug or unplug motor leads while the driver is powered.
 4. Verify ENABLE polarity and RESET/SLEEP behaviour for the exact A4988 revision.
 5. The firmware HALT stops step pulses and changes ENABLE; it does not remove 12 V from the motor driver.
-6. The photographs and supplied pinout do not establish the exact motor model, adapter current rating, or board revision. These remain to be recorded.
+6. The exact motor model, rated phase current and A4988 carrier revision remain to be recorded. The 2 A adapter rating should also be checked against its physical label before final hardware sign-off.
 
 This is a prototype wiring reference, not a PCB/fabrication schematic. Component-specific electrical ratings must be checked against the actual datasheets.
