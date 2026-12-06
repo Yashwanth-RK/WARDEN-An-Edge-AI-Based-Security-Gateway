@@ -1,0 +1,44 @@
+{
+  "overall": {
+    "subset_accuracy": 0.8877374784110535,
+    "micro_f1": 0.966785896780787,
+    "macro_f1": 0.8983655162342673,
+    "hamming_loss": 0.022452504317789293,
+    "train_rows": 2313,
+    "test_rows": 579,
+    "labelled_rows": 2892,
+    "unlabelled_rows_excluded": 733
+  },
+  "per_attack": {
+    "mitm_forged": {
+      "precision": 0.998003992015968,
+      "recall": 1.0,
+      "f1": 0.999000999000999,
+      "support_positive": 500
+    },
+    "packet_flooding": {
+      "precision": 0.9788519637462235,
+      "recall": 0.9818181818181818,
+      "f1": 0.9803328290468987,
+      "support_positive": 330
+    },
+    "packet_drop_jamming": {
+      "precision": 0.6428571428571429,
+      "recall": 1.0,
+      "f1": 0.782608695652174,
+      "support_positive": 36
+    },
+    "replay": {
+      "precision": 0.589041095890411,
+      "recall": 1.0,
+      "f1": 0.7413793103448276,
+      "support_positive": 43
+    },
+    "false_sensor_injection": {
+      "precision": 0.9772727272727273,
+      "recall": 1.0,
+      "f1": 0.9885057471264368,
+      "support_positive": 43
+    }
+  }
+}

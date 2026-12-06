@@ -1,0 +1,49 @@
+{
+  "purpose": "Exploratory feature table for WARDEN Edge AI; not a trained model dataset yet.",
+  "features": [
+    "temperature_C",
+    "humidity_pct",
+    "vibration_adc",
+    "interarrival_ms",
+    "packet_no_delta",
+    "packet_gap_count",
+    "packet_number_repeated",
+    "packet_number_reversal",
+    "temperature_C_past5_mean",
+    "temperature_C_past5_std",
+    "temperature_C_delta",
+    "temperature_C_abs_delta",
+    "humidity_pct_past5_mean",
+    "humidity_pct_past5_std",
+    "humidity_pct_delta",
+    "humidity_pct_abs_delta",
+    "vibration_adc_past5_mean",
+    "vibration_adc_past5_std",
+    "vibration_adc_delta",
+    "vibration_adc_abs_delta"
+  ],
+  "excluded_from_model_inputs": [
+    "time_local",
+    "epoch_ms",
+    "run_id",
+    "stream",
+    "packet_no",
+    "source_file",
+    "event_attack_types",
+    "candidate_label",
+    "label_status",
+    "source",
+    "fault_risk_pct",
+    "fault_risk_avg5_pct",
+    "maintenance_status",
+    "rf_class"
+  ],
+  "grouping_for_temporal_features": [
+    "run_id",
+    "stream"
+  ],
+  "rolling_window": "Previous 5 records in the same run_id and stream; current row excluded to reduce look-ahead leakage.",
+  "label_warning": "candidate_label is event-log-derived pseudo-label, not independently verified ground truth. Keep as target metadata only.",
+  "missing_values": "Initial rows and windows with insufficient history naturally contain NaN. Impute using training-set statistics only after splitting.",
+  "split_warning": "Only two underlying runs exist. Do not randomly split adjacent rows; use time/run-aware validation and collect more independent runs before claiming generalization."
+}
