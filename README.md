@@ -100,6 +100,17 @@ This is a prototype, not a production-ready industrial security gateway. Further
 
 The predictive-maintenance random-forest models in Phase 2 are separate from the network intrusion-detection logic. Their presence should not be presented as proof of an Edge-AI network IDS.
 
+## Start here — onboarding a new teammate
+
+If you are joining the project, read these in order:
+
+1. [Phase 3 handover guide](PHASE%203/README.md) — current architecture, what works, what is experimental and the next tasks.
+2. [Dataset/model status](PHASE%203/edge_ai_ids/docs/DATASET_AND_MODEL_STATUS.md) — capture inventory, overlaps, weak labels and validation gaps.
+3. [Raw capture folder](PHASE%203/edge_ai_ids/data/raw/) — original CSV files; never edit these in place.
+4. [Training instructions](PHASE%203/edge_ai_ids/training/README.md) — Python environment and training workflow.
+5. [Firmware instructions](PHASE%203/edge_ai_ids/firmware/README.md) — receiver sketch setup and safety notes.
+
+**Current handover state:** the raw CSV captures, training scripts, feature-builder source and project notes are in GitHub. The complete receiver sketch, generated WardenModel.cpp, and trained .joblib bundle are part of the local WARDEN_organized_project_v2.zip package but still need to be added to their GitHub folders. Until those large artifacts are committed, clone the repo for documentation/data/scripts and obtain the complete firmware/model package from the project owner.
 ## Phase 3 — Edge-AI intrusion detection
 
 The current Phase 3 work records the three-ESP32 UART security-gateway experiment, receiver-side feature extraction, Python multi-label training pipeline, dataset provenance audit and validation limitations.
