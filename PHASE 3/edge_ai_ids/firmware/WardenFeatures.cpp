@@ -29,8 +29,10 @@ void FeatureBuilder::build(float temp, float hum, float vib,
                            uint32_t timestampMs, int32_t packetNo,
                            float out[FEATURE_COUNT]) {
   const float current[3] = {temp,hum,vib};
+  // Raw sensor values
   out[0]=temp; out[1]=hum; out[2]=vib;
 
+  // Packet timing and sequence features
   if (hasPrevious_) {
     out[3]=(float)(timestampMs-previousTimestamp_);
     out[4]=(float)(packetNo-previousPacketNo_);
@@ -48,6 +50,7 @@ void FeatureBuilder::build(float temp, float hum, float vib,
     out[10]=out[11]=out[14]=out[15]=out[18]=out[19]=NAN;
   }
 
+  // Rolling stats over PREVIOUS records only (not current sample)
   for(uint8_t sensor=0;sensor<3;sensor++) {
     float previous[5];
     for(uint8_t i=0;i<histCount_;i++) {
@@ -60,6 +63,7 @@ void FeatureBuilder::build(float temp, float hum, float vib,
     out[stdIndex]=(histCount_>=2)?sampleStdOf(previous,histCount_):NAN;
   }
 
+  // Store current sample only after all past-only features are calculated.
   for(uint8_t s=0;s<3;s++) {
     hist_[histNext_][s]=current[s];
     previousSensors_[s]=current[s];
