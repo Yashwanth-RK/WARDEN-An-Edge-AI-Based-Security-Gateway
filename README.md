@@ -1,135 +1,80 @@
 # WARDEN
 ### Edge-AI-Based Security Gateway for Industrial Communication
 
-WARDEN is an evolving embedded-systems security prototype. It explores protected telemetry, intermediary-node attack simulation, receiver-side message validation, alert/cutoff responses, dashboard monitoring and predictive maintenance.
+WARDEN is an evolving embedded-systems security prototype for protected sensor telemetry, intermediary-node attack simulation, receiver-side validation, alert/control responses, dashboard monitoring and experimental Edge-AI intrusion detection.
 
-The repository is organised chronologically into two development phases. **Phase 1 is the initial DHT-based prototype; Phase 2 is the later VAJRA motor-simulation and dashboard-v2 iteration.**
+The repository is organised into three development phases:
+- **Phase 1:** initial DHT sender/receiver/intruder prototype and WARDEN v1 dashboard.
+- **Phase 2:** three-ESP32 inline UART setup, Arduino UNO/A4988 motor demonstration, WARDEN dashboard v2 and predictive-maintenance model.
+- **Phase 3:** software and ML development on the existing Phase 2 hardware platform.
 
-> **Scope clarification:** The checked-in prototype uses ESP32 UART links. CAN/CANopen and Modbus RTU over RS-485 are potential future industrial-protocol integrations, not interfaces demonstrated by the current code documented here.
+> **Hardware continuity:** Phase 3 does not introduce a new board, sensor, communication interface, motor driver or wiring redesign. It reuses the Phase 2 bench hardware and three-ESP32 UART topology. Phase 3's changes are in receiver firmware/software, Edge-AI feature extraction and inference, dataset preparation, training and documentation. If a future hardware change is made, it must be recorded separately before being described as implemented.
+
+> **Protocol scope:** The demonstrated communication path remains UART. CAN/CANopen and Modbus RTU over RS-485 are possible future integrations, not implemented Phase 3 hardware.
 
 ## Development phases
 
-### Phase 1 — Initial DHT prototype
+### Phase 1 — Initial prototype
+DHT sender/receiver, intermediary/intruder firmware and WARDEN v1 dashboard.
+See [Phase 1 README](PHASE%201/README.md).
 
-The initial implementation contains the DHT sender and receiver sketches, intermediary/intruder firmware and WARDEN v1 Node.js dashboard.
+### Phase 2 — VAJRA motor simulation and dashboard v2
+Three ESP32 boards communicate over UART; the receiver can control an Arduino UNO/A4988 stepper-motor demonstration. The v2 dashboard supports serial integration and predictive-maintenance model inference.
+See [Phase 2 README](PHASE%202/README.md) and [hardware documentation](docs/hardware/README.md).
 
-- [Phase 1 README](PHASE%201/README.md).
-- Main components: DHT sender/receiver, intruder sketch, v1 dashboard and receiver patch notes.
+### Phase 3 — Edge-AI intrusion detection
+Phase 3 retains the Phase 2 hardware arrangement and adds an experimental network IDS layer:
+- 20 runtime features extracted from authenticated sensor packets.
+- Five experimental attack outputs: MITM/forgery, packet flooding, packet drop/jamming, replay and false sensor injection.
+- Python feature engineering, Random Forest training and prediction workflow.
+- Dataset provenance, overlap and label-quality audit.
+- Teammate handover instructions and validation milestones.
 
-### Phase 2 — VAJRA motor simulation and WARDEN dashboard v2
+See the [Phase 3 handover guide](PHASE%203/README.md).
 
-The later implementation extends the prototype with the three-ESP32 inline communication test, Arduino UNO motor control, A4988 stepper-driver demonstration, revised dashboard and predictive-maintenance model artefacts.
+## Phase 2 hardware reused in Phase 3
 
-- [Phase 2 README](PHASE%202/README.md).
-- Main components: `TEST1/` firmware, `warden_v2/` dashboard, model files and `CHANGES.txt`.
-
-## Current Phase 2 system overview
-
-| Node | Role |
+| Existing hardware | Role |
 |---|---|
-| Sender ESP32 | Reads sensor data and sends telemetry |
-| Intruder ESP32 | Intermediary node used to forward/manipulate traffic for testing |
-| Receiver ESP32 | Receives and validates packets, reports events and issues control signals |
-| Arduino UNO | Receives control signals and drives the stepper motor |
-| A4988 | Stepper motor driver |
-| Laptop dashboard | Runs the Node.js dashboard and connects to configured serial ports |
+| ESP32 #1 | Legitimate sensor-data sender |
+| ESP32 #3 | Inline intermediary / attacker simulator |
+| ESP32 #2 | Receiver, AES-GCM validation, deterministic IDS and Edge-AI inference |
+| Arduino UNO | Existing motor-control demonstration |
+| A4988 + stepper motor | Existing actuator demonstration |
+| Existing sensors and power arrangement | Retained from Phase 2 |
 
-```mermaid
-flowchart LR
-  S[Sender ESP32] --> I[Intruder ESP32]
-  I --> R[Receiver ESP32]
-  R -->|HALT / RESUME| U[Arduino UNO]
-  U -->|STEP / DIR / ENABLE| A[A4988]
-  A --> M[Stepper motor]
-  R -->|Serial telemetry and events| D[WARDEN dashboard]
-```
+No new hardware is required for the current Phase 3 Edge-AI software work. Follow the existing [pin configuration](docs/hardware/pin_configuration.md), [power distribution](docs/hardware/power_distribution.md) and [circuit documentation](docs/hardware/circuit_diagram.md). Do not assume a pin or wiring change unless it is explicitly recorded in the Phase 2 hardware documentation and the relevant firmware.
 
-## Repository structure
+## Current Phase 3 behaviour and limitations
 
-```text
-.
-├── PHASE 1/                         # Historical folder name; actually Phase 1
-│   ├── README.md
-│   ├── DHT_SENDER_PHASE_2_90_PER_WORKDONE/
-│   ├── DHT_RECEIVER_PHASE_2_90_PER_WORKDONE/
-│   ├── intruder_code_p2.ino
-│   └── warden v1/
-├── PHASE 2/          # Phase 2
-│   ├── README.md
-│   ├── TEST1/
-│   ├── CHANGES.txt
-│   └── warden_v2/
-├── firmware/                        # Additional copies of Phase 1 firmware
-├── docs/
-│   └── hardware/
-└── README.md
-```
+- The receiver performs the existing AES-GCM authentication/decryption and deterministic IDS checks.
+- Edge-AI inference is currently diagnostic; AI flags do not independently trigger motor HALT.
+- Packets rejected before authentication/parsing do not reach the AI feature builder.
+- Event-log-derived attack labels are pseudo-labels, not independent ground truth.
+- Unlabelled rows are not automatically normal.
+- The known normal passthrough capture overlaps another capture and must be deduplicated.
+- Receiver-side timing/arrival-order parity and independent-session evaluation remain open validation tasks.
 
-## Hardware documented for the current bench setup
+## Repository starting points
 
-- Three ESP32 boards: sender, intermediary/intruder and receiver.
-- DHT11 temperature/humidity sensor.
-- SW-420 vibration module using analogue output (AO) in the documented sender setup.
-- Arduino UNO, A4988 driver and stepper motor.
-- Separate 12 V DC adapter for the motor-driver supply.
-- Two-laptop USB power arrangement for the development boards.
-
-The adapter and A4988 module are stated to be rated 2 A each. Those ratings do not determine a safe continuous motor-current setting. Confirm the stepper motor's rated phase current, the exact A4988 carrier revision and its current-limit/cooling requirements before operation.
-
-See [hardware documentation](docs/hardware/README.md) for pin assignments, power distribution and wiring diagrams.
+1. [Phase 3 handover guide](PHASE%203/README.md)
+2. [Dataset/model status](PHASE%203/edge_ai_ids/docs/DATASET_AND_MODEL_STATUS.md)
+3. [Raw capture README](PHASE%203/edge_ai_ids/data/raw/README.md)
+4. [Training README](PHASE%203/edge_ai_ids/training/README.md)
+5. [Firmware README](PHASE%203/edge_ai_ids/firmware/README.md)
+6. [Hardware documentation](docs/hardware/README.md)
 
 ## Run the dashboard
 
-There are two dashboard versions:
-
-- **Phase 1 / WARDEN v1:** [`PHASE 1/warden v1/`](PHASE%201/warden%20v1/)
-- **Phase 2 / WARDEN v2:** [`PHASE 2/warden_v2/`](PHASE 2/warden_v2/)
-
-From the selected dashboard directory:
+For Phase 2 dashboard v2, open a terminal in `PHASE 2/warden_v2/` and run:
 
 ```bash
 npm install
 node server.js
 ```
 
-Open `http://localhost:3000` for demo mode. For live operation, follow that dashboard folder's README and set the serial-port environment variables for the connected boards. Close serial monitors that are using those ports.
+Open `http://localhost:3000`. Follow that folder's README for live serial-port configuration. Close serial monitors using the same COM ports before starting the dashboard.
 
-## Security and validation status
+## Safety and validation
 
-This is a prototype, not a production-ready industrial security gateway. Further work should include secure key provisioning and lifecycle, robust nonce/replay state handling, a clearly documented threat model, independent security testing, and measured detection/false-positive/latency/resource/power results.
-
-The predictive-maintenance random-forest models in Phase 2 are separate from the network intrusion-detection logic. Their presence should not be presented as proof of an Edge-AI network IDS.
-
-## Start here — onboarding a new teammate
-
-If you are joining the project, read these in order:
-
-1. [Phase 3 handover guide](PHASE%203/README.md) — current architecture, what works, what is experimental and the next tasks.
-2. [Dataset/model status](PHASE%203/edge_ai_ids/docs/DATASET_AND_MODEL_STATUS.md) — capture inventory, overlaps, weak labels and validation gaps.
-3. [Raw capture folder](PHASE%203/edge_ai_ids/data/raw/) — original CSV files; never edit these in place.
-4. [Training instructions](PHASE%203/edge_ai_ids/training/README.md) — Python environment and training workflow.
-5. [Firmware instructions](PHASE%203/edge_ai_ids/firmware/README.md) — receiver sketch setup and safety notes.
-
-**Current handover state:** the raw CSV captures, training scripts, feature-builder source and project notes are in GitHub. The complete receiver sketch, generated WardenModel.cpp, and trained .joblib bundle are part of the local WARDEN_organized_project_v2.zip package but still need to be added to their GitHub folders. Until those large artifacts are committed, clone the repo for documentation/data/scripts and obtain the complete firmware/model package from the project owner.
-## Phase 3 — Edge-AI intrusion detection
-
-The current Phase 3 work records the three-ESP32 UART security-gateway experiment, receiver-side feature extraction, Python multi-label training pipeline, dataset provenance audit and validation limitations.
-
-- [Phase 3 README](PHASE%203/README.md)
-- [Dataset and model status](PHASE%203/edge_ai_ids/docs/DATASET_AND_MODEL_STATUS.md)
-- [Training scripts](PHASE%203/edge_ai_ids/training/src/)
-- [ESP32 feature builder](PHASE%203/edge_ai_ids/firmware/)
-
-The Edge-AI IDS remains experimental. Existing event-derived labels are pseudo-labels, the normal reference capture overlaps another capture, and receiver-side timing/session-independent evaluation still need to be established. The current network path demonstrated in this phase is UART; CAN/CANopen and Modbus RTU remain future integrations.
-
-## Hardware and project documentation
-
-- [Phase 1 README](PHASE%201/README.md)
-- [Phase 2 README](PHASE%202/README.md)
-- [Hardware documentation index](docs/hardware/README.md)
-- [Pin configuration](docs/hardware/pin_configuration.md)
-- [Power distribution](docs/hardware/power_distribution.md)
-- [Overall circuit topology](docs/hardware/circuit_diagram.md)
-- [Sender circuit](docs/hardware/sender_circuit.md)
-- [Communication circuit](docs/hardware/communication_circuit.md)
-- [Motor controller circuit](docs/hardware/motor_controller_circuit.md)
+WARDEN is a prototype, not a production-ready industrial security gateway. Do not use experimental AI scores as a safety interlock. Verify motor current limits, wiring, power distribution and emergency-stop behaviour before bench operation. The Phase 2 predictive-maintenance model is distinct from the Phase 3 network intrusion-detection model.
