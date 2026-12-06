@@ -9,13 +9,11 @@ This folder contains the experimental five-output Random Forest pipeline for:
 4. Replay
 5. False sensor injection
 
-The model uses 20 features. See `../docs/DATASET_AND_MODEL_STATUS.md` and the Phase 3 handover guide before interpreting results.
+The model uses 20 features. Phase 3 is a software/AI extension on the existing Phase 2 hardware; this Python workflow does not require new boards, sensors or wiring.
 
-## Environment
+## Environment setup
 
-Use Python 3.10+.
-
-From this directory:
+Use Python 3.10 or newer. Open a terminal in this directory:
 
 ```bash
 python -m venv .venv
@@ -23,7 +21,7 @@ python -m venv .venv
 
 Activate:
 
-PowerShell:
+Windows PowerShell:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
@@ -33,17 +31,21 @@ macOS/Linux:
 source .venv/bin/activate
 ```
 
-Install:
+Install dependencies:
+
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Required input and run order
+## Input data and run order
 
-The current script expects:
+The feature-engineering script expects:
+
 `processed/sensor_records_event_window_pseudolabels.csv`
 
-This input is part of the processed dataset package. Copy it into this folder's `processed/` directory before running the pipeline. Then run all commands from this training directory:
+The canonical processed dataset is in `../data/processed/`. Copy that file into this folder's `processed/` directory before running the pipeline. Keep the original canonical copy unchanged.
+
+Run all commands from this training directory:
 
 ```bash
 python src/feature_engineering.py
@@ -51,13 +53,13 @@ python src/train_model.py
 python src/predict.py
 ```
 
-Outputs:
+Expected outputs:
 - `processed/feature_engineered_with_labels.csv`
 - `processed/model_features_only.csv`
 - `processed/label_and_provenance_metadata.csv`
 - `models/warden_rf_multilabel.joblib`
 
-The checked-in script's paths are relative to the current working directory. Do not run it from the repository root unless you first update the paths.
+The scripts use paths relative to the current working directory. Do not run them from the repository root unless you first update the paths.
 
 ## Current model configuration
 
@@ -65,22 +67,29 @@ The checked-in script's paths are relative to the current working directory. Do 
 - 400 trees per attack output
 - Maximum depth 14
 - Minimum samples per leaf 3
-- Balanced-sub-sample class weighting
+- Balanced-subsample class weighting
 - Median imputation
 - Five binary attack outputs
 
-The saved `.joblib` file is a Python pickle-based artifact. Only load it from a trusted project source and keep it paired with the feature-column order used during training.
+The saved `.joblib` file is a Python pickle-based artifact. Load it only from a trusted project source and keep it paired with the feature-column order used during training.
 
-## Important limitations before retraining
+## Dataset and evaluation limitations
 
 - Event-window labels are IDS-derived pseudo-labels, not independent ground truth.
-- The existing training script drops rows labelled `unlabelled`; do not assume those rows are normal.
+- The current training script drops rows labelled `unlabelled`; do not assume those rows are normal.
 - Add verified normal captures with all five attack targets set to zero, preserving capture provenance.
 - The normal passthrough capture overlaps the longer flood-total capture; deduplicate it in processed data.
 - The current row-level random split leaks capture-specific patterns. Replace it with capture/session-grouped evaluation.
-- The Python timing feature is derived from the capture epoch field; ESP32 uses receiver-side `millis()`. Confirm equivalence before trusting the deployed model.
+- Python timing uses capture epoch differences; ESP32 uses receiver-side `millis()` and packet arrival order. Confirm equivalence before trusting deployed scores.
 - A high model score is not a calibrated probability or proof of an attack.
 
 ## Before making a performance claim
 
 Use independent capture sessions for evaluation. Report per-attack precision, recall, F1, confusion matrices and false-positive rate on independent normal sessions. Keep unknown records out of the normal class.
+
+## Suggested team responsibilities
+
+- **Data owner:** preserve raw files, maintain capture manifests, deduplicate and audit labels.
+- **ML owner:** feature engineering, session-based splits, training, evaluation and model export.
+- **Firmware owner:** verify feature parity and model inference on ESP32 #2.
+- **Integration owner:** check the receiver build and ensure AI flags remain diagnostic until validated.
