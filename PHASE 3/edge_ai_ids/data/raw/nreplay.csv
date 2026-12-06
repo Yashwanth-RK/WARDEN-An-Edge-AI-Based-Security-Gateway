@@ -1,0 +1,244 @@
+﻿time_local,epoch_ms,event,alert_count,attack_type,reason,packets_seen,packets_accepted,packets_flagged
+2026-12-06 22:37:02,1796576822504,ALERT,1,Packet drop / jamming (DoS),Sensor communication timeout,4,5,1
+2026-12-06 22:39:10,1796576950805,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:11,1796576951850,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:17,1796576957897,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:18,1796576958900,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:23,1796576963951,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:24,1796576964504,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:25,1796576965957,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:26,1796576966940,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:27,1796576967973,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:28,1796576968956,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:32,1796576972012,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:32,1796576972983,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:39:33,1796576973998,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:39:38,1796576978006,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:42:37,1796577157452,CUTOFF,,,"Link cut, sender + stepper halted",4,5,1
+2026-12-06 22:42:38,1796577158473,RESUME,0,,"Link resumed, IDS re-armed",4,5,1
+2026-12-06 22:43:16,1796577196770,ALERT,1,Replay attack,Sender packet replay detected,21,21,2
+2026-12-06 22:43:18,1796577198776,ALERT,2,Replay attack,Sender packet replay detected,22,21,3
+2026-12-06 22:43:20,1796577200284,ALERT,3,Packet drop / jamming (DoS),Sensor communication timeout,22,21,4
+2026-12-06 22:43:21,1796577201005,ALERT,4,Replay attack,Sender packet replay detected,23,21,5
+2026-12-06 22:43:22,1796577202818,ALERT,5,Replay attack,Sender packet replay detected,24,21,6
+2026-12-06 22:43:24,1796577204801,ALERT,6,Replay attack,Sender packet replay detected,25,21,7
+2026-12-06 22:43:26,1796577206959,ALERT,7,Replay attack,Sender packet replay detected,26,21,8
+2026-12-06 22:43:28,1796577208839,ALERT,8,Replay attack,Sender packet replay detected,27,21,9
+2026-12-06 22:43:30,1796577210886,ALERT,9,Replay attack,Sender packet replay detected,28,21,10
+2026-12-06 22:43:32,1796577212847,ALERT,10,Replay attack,Sender packet replay detected,29,21,11
+2026-12-06 22:43:34,1796577214865,ALERT,11,Replay attack,Sender packet replay detected,30,21,12
+2026-12-06 22:43:36,1796577216872,ALERT,12,Replay attack,Sender packet replay detected,31,21,13
+2026-12-06 22:43:38,1796577218874,ALERT,13,Replay attack,Sender packet replay detected,32,21,14
+2026-12-06 22:43:40,1796577220892,ALERT,14,Replay attack,Sender packet replay detected,33,21,15
+2026-12-06 22:43:42,1796577222917,ALERT,15,Replay attack,Sender packet replay detected,34,21,16
+2026-12-06 22:43:44,1796577224935,ALERT,16,Replay attack,Sender packet replay detected,35,21,17
+2026-12-06 22:43:46,1796577226961,ALERT,17,Replay attack,Sender packet replay detected,36,21,18
+2026-12-06 22:43:48,1796577228970,ALERT,18,Replay attack,Sender packet replay detected,37,21,19
+2026-12-06 22:43:50,1796577230984,ALERT,19,Replay attack,Sender packet replay detected,38,21,20
+2026-12-06 22:43:52,1796577232995,ALERT,20,Replay attack,Sender packet replay detected,39,21,21
+2026-12-06 22:43:55,1796577235012,ALERT,21,Replay attack,Sender packet replay detected,40,21,22
+2026-12-06 22:43:57,1796577237013,ALERT,22,Replay attack,Sender packet replay detected,41,21,23
+2026-12-06 22:43:59,1796577239002,ALERT,23,Replay attack,Sender packet replay detected,42,21,24
+2026-12-06 22:44:01,1796577241003,ALERT,24,Replay attack,Sender packet replay detected,43,21,25
+2026-12-06 22:44:03,1796577243004,ALERT,25,Replay attack,Sender packet replay detected,44,21,26
+2026-12-06 22:44:05,1796577245001,ALERT,26,Replay attack,Sender packet replay detected,45,21,27
+2026-12-06 22:44:06,1796577246900,ALERT,27,Replay attack,Sender packet replay detected,46,21,28
+2026-12-06 22:44:09,1796577249001,ALERT,28,Replay attack,Sender packet replay detected,47,21,29
+2026-12-06 22:44:11,1796577251014,ALERT,29,Replay attack,Sender packet replay detected,48,21,30
+2026-12-06 22:44:13,1796577253009,ALERT,30,Replay attack,Sender packet replay detected,49,21,31
+2026-12-06 22:44:15,1796577255006,ALERT,31,Replay attack,Sender packet replay detected,50,21,32
+2026-12-06 22:44:17,1796577257017,ALERT,32,Replay attack,Sender packet replay detected,51,21,33
+2026-12-06 22:44:19,1796577259034,ALERT,33,Replay attack,Sender packet replay detected,52,21,34
+2026-12-06 22:44:21,1796577261052,ALERT,34,Replay attack,Sender packet replay detected,53,21,35
+2026-12-06 22:44:23,1796577263051,ALERT,35,Replay attack,Sender packet replay detected,54,21,36
+2026-12-06 22:44:25,1796577265060,ALERT,36,Replay attack,Sender packet replay detected,55,21,37
+2026-12-06 22:44:27,1796577267072,ALERT,37,Replay attack,Sender packet replay detected,56,21,38
+2026-12-06 22:44:29,1796577269103,ALERT,38,Replay attack,Sender packet replay detected,57,21,39
+2026-12-06 22:44:31,1796577271105,ALERT,39,Replay attack,Sender packet replay detected,58,21,40
+2026-12-06 22:44:33,1796577273115,ALERT,40,Replay attack,Sender packet replay detected,59,21,41
+2026-12-06 22:44:35,1796577275146,ALERT,41,Replay attack,Sender packet replay detected,60,21,42
+2026-12-06 22:44:37,1796577277003,ALERT,42,Replay attack,Sender packet replay detected,61,21,43
+2026-12-06 22:44:39,1796577279117,ALERT,43,Replay attack,Sender packet replay detected,62,21,44
+2026-12-06 22:44:41,1796577281172,ALERT,44,Replay attack,Sender packet replay detected,63,21,45
+2026-12-06 22:44:43,1796577283208,ALERT,45,Replay attack,Sender packet replay detected,64,21,46
+2026-12-06 22:44:45,1796577285206,ALERT,46,Replay attack,Sender packet replay detected,65,21,47
+2026-12-06 22:44:47,1796577287221,ALERT,47,Replay attack,Sender packet replay detected,66,21,48
+2026-12-06 22:44:49,1796577289080,ALERT,48,Replay attack,Sender packet replay detected,67,21,49
+2026-12-06 22:44:51,1796577291264,ALERT,49,Replay attack,Sender packet replay detected,68,21,50
+2026-12-06 22:44:53,1796577293283,ALERT,50,Replay attack,Sender packet replay detected,69,21,51
+2026-12-06 22:44:55,1796577295294,ALERT,51,Replay attack,Sender packet replay detected,70,21,52
+2026-12-06 22:44:57,1796577297220,ALERT,52,Replay attack,Sender packet replay detected,71,21,53
+2026-12-06 22:44:59,1796577299133,ALERT,53,Replay attack,Sender packet replay detected,72,21,54
+2026-12-06 22:45:01,1796577301317,ALERT,54,Replay attack,Sender packet replay detected,73,21,55
+2026-12-06 22:45:03,1796577303011,ALERT,55,Replay attack,Sender packet replay detected,74,21,56
+2026-12-06 22:45:05,1796577305356,ALERT,56,Replay attack,Sender packet replay detected,75,21,57
+2026-12-06 22:45:07,1796577307374,ALERT,57,Replay attack,Sender packet replay detected,76,21,58
+2026-12-06 22:45:09,1796577309012,ALERT,58,Replay attack,Sender packet replay detected,77,21,59
+2026-12-06 22:45:11,1796577311010,ALERT,59,Replay attack,Sender packet replay detected,78,21,60
+2026-12-06 22:45:13,1796577313418,ALERT,60,Replay attack,Sender packet replay detected,79,21,61
+2026-12-06 22:45:15,1796577315015,ALERT,61,Replay attack,Sender packet replay detected,80,21,62
+2026-12-06 22:45:17,1796577317016,ALERT,62,Replay attack,Sender packet replay detected,81,21,63
+2026-12-06 22:45:19,1796577319092,ALERT,63,Replay attack,Sender packet replay detected,82,21,64
+2026-12-06 22:45:21,1796577321001,ALERT,64,Replay attack,Sender packet replay detected,83,21,65
+2026-12-06 22:45:22,1796577322714,ALERT,65,Replay attack,Sender packet replay detected,84,21,66
+2026-12-06 22:45:24,1796577324734,ALERT,66,Replay attack,Sender packet replay detected,85,21,67
+2026-12-06 22:45:26,1796577326842,ALERT,67,Replay attack,Sender packet replay detected,86,21,68
+2026-12-06 22:45:28,1796577328927,ALERT,68,Replay attack,Sender packet replay detected,87,21,69
+2026-12-06 22:45:30,1796577330837,ALERT,69,Replay attack,Sender packet replay detected,88,21,70
+2026-12-06 22:45:33,1796577333015,ALERT,70,Replay attack,Sender packet replay detected,89,21,71
+2026-12-06 22:45:34,1796577334856,ALERT,71,Replay attack,Sender packet replay detected,90,21,72
+2026-12-06 22:45:36,1796577336962,ALERT,72,Replay attack,Sender packet replay detected,91,21,73
+2026-12-06 22:45:38,1796577338827,ALERT,73,Replay attack,Sender packet replay detected,92,21,74
+2026-12-06 22:45:40,1796577340981,ALERT,74,Replay attack,Sender packet replay detected,93,21,75
+2026-12-06 22:45:42,1796577342846,ALERT,75,Replay attack,Sender packet replay detected,94,21,76
+2026-12-06 22:45:45,1796577345005,ALERT,76,Replay attack,Sender packet replay detected,95,21,77
+2026-12-06 22:45:46,1796577346936,ALERT,77,Replay attack,Sender packet replay detected,96,21,78
+2026-12-06 22:45:49,1796577349014,ALERT,78,Replay attack,Sender packet replay detected,97,21,79
+2026-12-06 22:45:50,1796577350915,ALERT,79,Replay attack,Sender packet replay detected,98,21,80
+2026-12-06 22:45:52,1796577352930,ALERT,80,Replay attack,Sender packet replay detected,99,21,81
+2026-12-06 22:45:54,1796577354945,ALERT,81,Replay attack,Sender packet replay detected,100,21,82
+2026-12-06 22:45:56,1796577356972,ALERT,82,Replay attack,Sender packet replay detected,101,21,83
+2026-12-06 22:45:58,1796577358993,ALERT,83,Replay attack,Sender packet replay detected,102,21,84
+2026-12-06 22:46:01,1796577361015,ALERT,84,Replay attack,Sender packet replay detected,103,21,85
+2026-12-06 22:46:03,1796577363002,ALERT,85,Replay attack,Sender packet replay detected,104,21,86
+2026-12-06 22:46:05,1796577365001,ALERT,86,Replay attack,Sender packet replay detected,105,21,87
+2026-12-06 22:46:07,1796577367056,ALERT,87,Replay attack,Sender packet replay detected,106,21,88
+2026-12-06 22:46:09,1796577369010,ALERT,88,Replay attack,Sender packet replay detected,107,21,89
+2026-12-06 22:46:11,1796577371016,ALERT,89,Replay attack,Sender packet replay detected,108,21,90
+2026-12-06 22:46:13,1796577373013,ALERT,90,Replay attack,Sender packet replay detected,109,21,91
+2026-12-06 22:46:15,1796577375011,ALERT,91,Replay attack,Sender packet replay detected,110,21,92
+2026-12-06 22:46:17,1796577377014,ALERT,92,Replay attack,Sender packet replay detected,111,21,93
+2026-12-06 22:46:19,1796577379008,ALERT,93,Replay attack,Sender packet replay detected,112,21,94
+2026-12-06 22:46:21,1796577381004,ALERT,94,Replay attack,Sender packet replay detected,113,21,95
+2026-12-06 22:46:23,1796577383014,ALERT,95,Replay attack,Sender packet replay detected,114,21,96
+2026-12-06 22:46:25,1796577385205,ALERT,96,Replay attack,Sender packet replay detected,115,21,97
+2026-12-06 22:46:27,1796577387027,ALERT,97,Replay attack,Sender packet replay detected,116,21,98
+2026-12-06 22:46:29,1796577389039,ALERT,98,Replay attack,Sender packet replay detected,117,21,99
+2026-12-06 22:46:31,1796577391064,ALERT,99,Replay attack,Sender packet replay detected,118,21,100
+2026-12-06 22:46:33,1796577393082,ALERT,100,Replay attack,Sender packet replay detected,119,21,101
+2026-12-06 22:46:35,1796577395110,ALERT,101,Replay attack,Sender packet replay detected,120,21,102
+2026-12-06 22:46:37,1796577397134,ALERT,102,Replay attack,Sender packet replay detected,121,21,103
+2026-12-06 22:46:39,1796577399139,ALERT,103,Replay attack,Sender packet replay detected,122,21,104
+2026-12-06 22:46:41,1796577401013,ALERT,104,Replay attack,Sender packet replay detected,123,21,105
+2026-12-06 22:46:43,1796577403168,ALERT,105,Replay attack,Sender packet replay detected,124,21,106
+2026-12-06 22:46:45,1796577405189,ALERT,106,Replay attack,Sender packet replay detected,125,21,107
+2026-12-06 22:46:47,1796577407193,ALERT,107,Replay attack,Sender packet replay detected,126,21,108
+2026-12-06 22:46:49,1796577409133,ALERT,108,Replay attack,Sender packet replay detected,127,21,109
+2026-12-06 22:46:51,1796577411211,ALERT,109,Replay attack,Sender packet replay detected,128,21,110
+2026-12-06 22:46:53,1796577413231,ALERT,110,Replay attack,Sender packet replay detected,129,21,111
+2026-12-06 22:46:55,1796577415236,ALERT,111,Replay attack,Sender packet replay detected,130,21,112
+2026-12-06 22:46:57,1796577417249,ALERT,112,Replay attack,Sender packet replay detected,131,21,113
+2026-12-06 22:46:59,1796577419216,ALERT,113,Replay attack,Sender packet replay detected,132,21,114
+2026-12-06 22:47:01,1796577421287,ALERT,114,Replay attack,Sender packet replay detected,133,21,115
+2026-12-06 22:47:03,1796577423278,ALERT,115,Replay attack,Sender packet replay detected,134,21,116
+2026-12-06 22:47:05,1796577425277,ALERT,116,Replay attack,Sender packet replay detected,135,21,117
+2026-12-06 22:47:07,1796577427304,ALERT,117,Replay attack,Sender packet replay detected,136,21,118
+2026-12-06 22:47:09,1796577429322,ALERT,118,Replay attack,Sender packet replay detected,137,21,119
+2026-12-06 22:47:11,1796577431334,ALERT,119,Replay attack,Sender packet replay detected,138,21,120
+2026-12-06 22:47:13,1796577433348,ALERT,120,Replay attack,Sender packet replay detected,139,21,121
+2026-12-06 22:47:15,1796577435003,ALERT,121,Replay attack,Sender packet replay detected,140,21,122
+2026-12-06 22:47:17,1796577437404,ALERT,122,Replay attack,Sender packet replay detected,141,21,123
+2026-12-06 22:47:19,1796577439000,ALERT,123,Replay attack,Sender packet replay detected,142,21,124
+2026-12-06 22:47:21,1796577441421,ALERT,124,Replay attack,Sender packet replay detected,143,21,125
+2026-12-06 22:47:23,1796577443426,ALERT,125,Replay attack,Sender packet replay detected,144,21,126
+2026-12-06 22:47:25,1796577445448,ALERT,126,Replay attack,Sender packet replay detected,145,21,127
+2026-12-06 22:47:27,1796577447442,ALERT,127,Replay attack,Sender packet replay detected,146,21,128
+2026-12-06 22:47:29,1796577449237,ALERT,128,Replay attack,Sender packet replay detected,147,21,129
+2026-12-06 22:47:31,1796577451470,ALERT,129,Replay attack,Sender packet replay detected,148,21,130
+2026-12-06 22:47:33,1796577453476,ALERT,130,Replay attack,Sender packet replay detected,149,21,131
+2026-12-06 22:47:35,1796577455497,ALERT,131,Replay attack,Sender packet replay detected,150,21,132
+2026-12-06 22:47:37,1796577457518,ALERT,132,Replay attack,Sender packet replay detected,151,21,133
+2026-12-06 22:47:39,1796577459006,ALERT,133,Replay attack,Sender packet replay detected,152,21,134
+2026-12-06 22:47:41,1796577461078,ALERT,134,Replay attack,Sender packet replay detected,153,21,135
+2026-12-06 22:47:43,1796577463547,ALERT,135,Replay attack,Sender packet replay detected,154,21,136
+2026-12-06 22:47:45,1796577465010,ALERT,136,Replay attack,Sender packet replay detected,155,21,137
+2026-12-06 22:47:47,1796577467007,ALERT,137,Replay attack,Sender packet replay detected,156,21,138
+2026-12-06 22:47:49,1796577469007,ALERT,138,Replay attack,Sender packet replay detected,157,21,139
+2026-12-06 22:47:50,1796577470802,ALERT,139,Replay attack,Sender packet replay detected,158,21,140
+2026-12-06 22:47:52,1796577472855,ALERT,140,Replay attack,Sender packet replay detected,159,21,141
+2026-12-06 22:47:54,1796577474821,ALERT,141,Replay attack,Sender packet replay detected,160,21,142
+2026-12-06 22:47:56,1796577476881,ALERT,142,Replay attack,Sender packet replay detected,161,21,143
+2026-12-06 22:47:58,1796577478884,ALERT,143,Replay attack,Sender packet replay detected,162,21,144
+2026-12-06 22:48:00,1796577480943,ALERT,144,Replay attack,Sender packet replay detected,163,21,145
+2026-12-06 22:48:02,1796577482888,ALERT,145,Replay attack,Sender packet replay detected,164,21,146
+2026-12-06 22:48:05,1796577485004,ALERT,146,Replay attack,Sender packet replay detected,165,21,147
+2026-12-06 22:48:06,1796577486941,ALERT,147,Replay attack,Sender packet replay detected,166,21,148
+2026-12-06 22:48:09,1796577489008,ALERT,148,Replay attack,Sender packet replay detected,167,21,149
+2026-12-06 22:48:10,1796577490980,ALERT,149,Replay attack,Sender packet replay detected,168,21,150
+2026-12-06 22:48:13,1796577493004,ALERT,150,Replay attack,Sender packet replay detected,169,21,151
+2026-12-06 22:48:15,1796577495006,ALERT,151,Replay attack,Sender packet replay detected,170,21,152
+2026-12-06 22:48:16,1796577496999,ALERT,152,Replay attack,Sender packet replay detected,171,21,153
+2026-12-06 22:48:19,1796577499015,ALERT,153,Replay attack,Sender packet replay detected,172,21,154
+2026-12-06 22:48:21,1796577501034,ALERT,154,Replay attack,Sender packet replay detected,173,21,155
+2026-12-06 22:48:23,1796577503007,ALERT,155,Replay attack,Sender packet replay detected,174,21,156
+2026-12-06 22:48:25,1796577505010,ALERT,156,Replay attack,Sender packet replay detected,175,21,157
+2026-12-06 22:48:27,1796577507001,ALERT,157,Replay attack,Sender packet replay detected,176,21,158
+2026-12-06 22:48:29,1796577509009,ALERT,158,Replay attack,Sender packet replay detected,177,21,159
+2026-12-06 22:48:31,1796577511002,ALERT,159,Replay attack,Sender packet replay detected,178,21,160
+2026-12-06 22:48:33,1796577513003,ALERT,160,Replay attack,Sender packet replay detected,179,21,161
+2026-12-06 22:48:35,1796577515015,ALERT,161,Replay attack,Sender packet replay detected,180,21,162
+2026-12-06 22:48:37,1796577517000,ALERT,162,Replay attack,Sender packet replay detected,181,21,163
+2026-12-06 22:48:39,1796577519214,ALERT,163,Replay attack,Sender packet replay detected,182,21,164
+2026-12-06 22:48:41,1796577521039,ALERT,164,Replay attack,Sender packet replay detected,183,21,165
+2026-12-06 22:48:43,1796577523043,ALERT,165,Replay attack,Sender packet replay detected,184,21,166
+2026-12-06 22:48:45,1796577525044,ALERT,166,Replay attack,Sender packet replay detected,185,21,167
+2026-12-06 22:48:47,1796577527054,ALERT,167,Replay attack,Sender packet replay detected,186,21,168
+2026-12-06 22:48:49,1796577529063,ALERT,168,Replay attack,Sender packet replay detected,187,21,169
+2026-12-06 22:48:51,1796577531066,ALERT,169,Replay attack,Sender packet replay detected,188,21,170
+2026-12-06 22:48:53,1796577533092,ALERT,170,Replay attack,Sender packet replay detected,189,21,171
+2026-12-06 22:48:55,1796577535114,ALERT,171,Replay attack,Sender packet replay detected,190,21,172
+2026-12-06 22:48:57,1796577537102,ALERT,172,Replay attack,Sender packet replay detected,191,21,173
+2026-12-06 22:48:59,1796577539126,ALERT,173,Replay attack,Sender packet replay detected,192,21,174
+2026-12-06 22:49:01,1796577541133,ALERT,174,Replay attack,Sender packet replay detected,193,21,175
+2026-12-06 22:49:03,1796577543163,ALERT,175,Replay attack,Sender packet replay detected,194,21,176
+2026-12-06 22:49:05,1796577545188,ALERT,176,Replay attack,Sender packet replay detected,195,21,177
+2026-12-06 22:49:07,1796577547206,ALERT,177,Replay attack,Sender packet replay detected,196,21,178
+2026-12-06 22:49:09,1796577549198,ALERT,178,Replay attack,Sender packet replay detected,197,21,179
+2026-12-06 22:49:11,1796577551224,ALERT,179,Replay attack,Sender packet replay detected,198,21,180
+2026-12-06 22:49:13,1796577553234,ALERT,180,Replay attack,Sender packet replay detected,199,21,181
+2026-12-06 22:49:15,1796577555010,ALERT,181,Replay attack,Sender packet replay detected,200,21,182
+2026-12-06 22:49:17,1796577557268,ALERT,182,Replay attack,Sender packet replay detected,201,21,183
+2026-12-06 22:49:19,1796577559006,ALERT,183,Replay attack,Sender packet replay detected,202,21,184
+2026-12-06 22:49:21,1796577561301,ALERT,184,Replay attack,Sender packet replay detected,203,21,185
+2026-12-06 22:49:23,1796577563012,ALERT,185,Replay attack,Sender packet replay detected,204,21,186
+2026-12-06 22:49:25,1796577565304,ALERT,186,Replay attack,Sender packet replay detected,205,21,187
+2026-12-06 22:49:27,1796577567007,ALERT,187,Replay attack,Sender packet replay detected,206,21,188
+2026-12-06 22:49:29,1796577569327,ALERT,188,Replay attack,Sender packet replay detected,207,21,189
+2026-12-06 22:49:31,1796577571353,ALERT,189,Replay attack,Sender packet replay detected,208,21,190
+2026-12-06 22:49:33,1796577573164,ALERT,190,Replay attack,Sender packet replay detected,209,21,191
+2026-12-06 22:49:35,1796577575372,ALERT,191,Replay attack,Sender packet replay detected,210,21,192
+2026-12-06 22:49:37,1796577577370,ALERT,192,Replay attack,Sender packet replay detected,211,21,193
+2026-12-06 22:49:41,1796577581417,CUTOFF,,,"Link cut, sender + stepper halted",212,22,193
+2026-12-06 22:49:42,1796577582413,RESUME,0,,"Link resumed, IDS re-armed",213,23,193
+2026-12-06 22:49:43,1796577583031,CUTOFF,,,"Link cut, sender + stepper halted",214,24,193
+2026-12-06 22:49:43,1796577583620,RESUME,0,,"Link resumed, IDS re-armed",214,24,193
+2026-12-06 22:50:00,1796577600527,ALERT,1,False sensor data injection,Temperature anomaly,223,32,194
+2026-12-06 22:50:00,1796577600528,ALERT,2,False sensor data injection,Humidity anomaly,223,32,195
+2026-12-06 22:50:00,1796577600528,ALERT,3,MITM: forged packet injection,MITM demonstration packet,223,32,196
+2026-12-06 22:50:02,1796577602534,ALERT,4,False sensor data injection,Temperature anomaly,224,32,197
+2026-12-06 22:50:02,1796577602534,ALERT,5,False sensor data injection,Humidity anomaly,224,32,198
+2026-12-06 22:50:02,1796577602534,ALERT,6,MITM: forged packet injection,MITM demonstration packet,224,32,199
+2026-12-06 22:50:04,1796577604491,ALERT,7,False sensor data injection,Temperature anomaly,225,32,200
+2026-12-06 22:50:04,1796577604549,ALERT,8,False sensor data injection,Humidity anomaly,225,32,201
+2026-12-06 22:50:04,1796577604549,ALERT,9,MITM: forged packet injection,MITM demonstration packet,225,32,202
+2026-12-06 22:50:06,1796577606579,ALERT,10,False sensor data injection,Temperature anomaly,226,32,203
+2026-12-06 22:50:06,1796577606579,ALERT,11,False sensor data injection,Humidity anomaly,226,32,204
+2026-12-06 22:50:06,1796577606579,ALERT,12,MITM: forged packet injection,MITM demonstration packet,226,32,205
+2026-12-06 22:50:08,1796577608487,ALERT,13,False sensor data injection,Temperature anomaly,227,32,206
+2026-12-06 22:50:08,1796577608487,ALERT,14,False sensor data injection,Humidity anomaly,227,32,207
+2026-12-06 22:50:08,1796577608487,ALERT,15,MITM: forged packet injection,MITM demonstration packet,227,32,208
+2026-12-06 22:50:10,1796577610499,ALERT,16,False sensor data injection,Temperature anomaly,228,32,209
+2026-12-06 22:50:10,1796577610499,ALERT,17,False sensor data injection,Humidity anomaly,228,32,210
+2026-12-06 22:50:10,1796577610499,ALERT,18,MITM: forged packet injection,MITM demonstration packet,228,32,211
+2026-12-06 22:50:12,1796577612500,ALERT,19,False sensor data injection,Temperature anomaly,229,32,212
+2026-12-06 22:50:12,1796577612500,ALERT,20,False sensor data injection,Humidity anomaly,229,32,213
+2026-12-06 22:50:12,1796577612500,ALERT,21,MITM: forged packet injection,MITM demonstration packet,229,32,214
+2026-12-06 22:50:14,1796577614619,ALERT,22,False sensor data injection,Temperature anomaly,230,32,215
+2026-12-06 22:50:14,1796577614619,ALERT,23,False sensor data injection,Humidity anomaly,230,32,216
+2026-12-06 22:50:14,1796577614619,ALERT,24,MITM: forged packet injection,MITM demonstration packet,230,32,217
+2026-12-06 22:50:16,1796577616634,ALERT,25,False sensor data injection,Temperature anomaly,231,32,218
+2026-12-06 22:50:16,1796577616634,ALERT,26,False sensor data injection,Humidity anomaly,231,32,219
+2026-12-06 22:50:16,1796577616634,ALERT,27,MITM: forged packet injection,MITM demonstration packet,231,32,220
+2026-12-06 22:50:18,1796577618493,ALERT,28,False sensor data injection,Temperature anomaly,232,32,221
+2026-12-06 22:50:18,1796577618493,ALERT,29,False sensor data injection,Humidity anomaly,232,32,222
+2026-12-06 22:50:18,1796577618493,ALERT,30,MITM: forged packet injection,MITM demonstration packet,232,32,223
