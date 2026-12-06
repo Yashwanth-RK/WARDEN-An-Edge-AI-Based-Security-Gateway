@@ -1,0 +1,7 @@
+run_id,start_epoch_ms,end_epoch_ms,start_time_local,end_time_local,event_attack_type,alert_rows,label_basis
+flood_total_run,1796575952941,1796576716026,2026-12-06 22:22:32,2026-12-06 22:35:16,MITM: forged packet injection,1871,min/max timestamps of matching ALERT records
+flood_total_run,1796576331761,1796576716026,2026-12-06 22:28:51,2026-12-06 22:35:16,Packet flooding (DoS),305,min/max timestamps of matching ALERT records
+forged_run,1796577600527,1796577822226,2026-12-06 22:50:00,2026-12-06 22:53:42,False sensor data injection,214,min/max timestamps of matching ALERT records
+forged_run,1796577600528,1796577822226,2026-12-06 22:50:00,2026-12-06 22:53:42,MITM: forged packet injection,107,min/max timestamps of matching ALERT records
+forged_run,1796576822504,1796577200284,2026-12-06 22:37:02,2026-12-06 22:43:20,Packet drop / jamming (DoS),2,min/max timestamps of matching ALERT records
+forged_run,1796577196770,1796577577370,2026-12-06 22:43:16,2026-12-06 22:49:37,Replay attack,191,min/max timestamps of matching ALERT records
