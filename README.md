@@ -100,6 +100,17 @@ This is a prototype, not a production-ready industrial security gateway. Further
 
 The predictive-maintenance random-forest models in Phase 2 are separate from the network intrusion-detection logic. Their presence should not be presented as proof of an Edge-AI network IDS.
 
+## Phase 3 — Edge-AI intrusion detection
+
+The current Phase 3 work records the three-ESP32 UART security-gateway experiment, receiver-side feature extraction, Python multi-label training pipeline, dataset provenance audit and validation limitations.
+
+- [Phase 3 README](PHASE%203/README.md)
+- [Dataset and model status](PHASE%203/edge_ai_ids/docs/DATASET_AND_MODEL_STATUS.md)
+- [Training scripts](PHASE%203/edge_ai_ids/training/src/)
+- [ESP32 feature builder](PHASE%203/edge_ai_ids/firmware/)
+
+The Edge-AI IDS remains experimental. Existing event-derived labels are pseudo-labels, the normal reference capture overlaps another capture, and receiver-side timing/session-independent evaluation still need to be established. The current network path demonstrated in this phase is UART; CAN/CANopen and Modbus RTU remain future integrations.
+
 ## Hardware and project documentation
 
 - [Phase 1 README](PHASE%201/README.md)
