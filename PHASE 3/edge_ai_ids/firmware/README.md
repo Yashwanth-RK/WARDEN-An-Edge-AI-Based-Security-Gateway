@@ -43,3 +43,19 @@ AI flags are logged only. They do not currently call `raiseAlert()` or trigger m
 - Keep the Phase 2 physical wiring unchanged.
 - Choose a partition scheme with enough application space.
 - Click Verify first. Do not upload unless compilation succeeds and the application fits.
+
+## Alternative receiver: window-based Edge-AI v1
+
+A second receiver implementation is maintained separately at [`window_based_v1/`](window_based_v1/). It is not a replacement for the original per-packet model above.
+
+Files in that folder:
+- `window_based_v1/warden_receiver_edge_ai_v1.ino`
+- `window_based_v1/edge_ids.h`
+- `window_based_v1/ids_model.h`
+
+This implementation uses a 16-feature rolling event window (`EDGE_WIN_MS = 10000`) and runs inference every 2 seconds (`EDGE_STEP_MS = 2000`). Its generated emlearn model predicts one of five classes. The per-packet implementation documented above uses 20 features and five independent binary outputs.
+
+Open the sketch from the `window_based_v1` folder in Arduino IDE and keep its three files together. Its `edge_ids.h` defaults to `EDGE_LOG_ONLY = 0`; set it to `1` only for data collection when the automatic IDS cutoff must be suppressed. Rule-based alerts remain active.
+
+Both implementations reuse the Phase 2 hardware and wiring. The new implementation is a separate candidate; do not treat its different feature schema or class outputs as interchangeable with the earlier model. Verify compilation, live feature parity, detection quality and false-positive rate on independent capture sessions before choosing a production/demo default.
+
